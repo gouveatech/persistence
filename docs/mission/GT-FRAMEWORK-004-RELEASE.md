@@ -13,7 +13,18 @@ Date: 2026-12-18
 - Tag target and approved publication commit: `1a4913cd0afece0e1d8f25d94a2b02706248743d`.
 - The tag was not moved or recreated. Its GitHub ref resolves to the same annotated tag object and target commit.
 
-The `src/`, `tests/`, `composer.json`, `composer.lock`, CI workflow, and examples trees match the approved candidate. The release preparation commit changed only `README.md` and `CHANGELOG.md`; the release report is the only file changed in this closeout.
+The release preparation commit changed only `README.md` and `CHANGELOG.md`. These approved candidate paths are byte-for-byte unchanged at the release tag:
+
+| Path | Approved candidate SHA | `v0.1.0` SHA | Identity |
+|---|---|---|---|
+| `src/` | `fb452fb25b4e081c329075b9e8450f698c19243e` | `fb452fb25b4e081c329075b9e8450f698c19243e` | Identical |
+| `tests/` | `97c02073cde7cb4352ab2316826bd5b7382104ee` | `97c02073cde7cb4352ab2316826bd5b7382104ee` | Identical |
+| `composer.json` | `0697d7b65c9ece0e1d8f55ed9444f8037afe9801` | `0697d7b65c9ece0e1d8f55ed9444f8037afe9801` | Identical |
+| `composer.lock` | `50e2bea85f6e75babd928160fd3170c1321264b8` | `50e2bea85f6e75babd928160fd3170c1321264b8` | Identical |
+| `.github/workflows/ci.yml` | `70a075cb161e91630e0f0c78007b1fd4427b4286` | `70a075cb161e91630e0f0c78007b1fd4427b4286` | Identical |
+| `examples/` | `9fbe162fd0d2e50e716b9161e899c0a6d2bf69c2` | `9fbe162fd0d2e50e716b9161e899c0a6d2bf69c2` | Identical |
+
+The release report is the only file changed in this closeout.
 
 ## GitHub Release
 
@@ -71,6 +82,8 @@ Before tag creation, the release candidate passed `composer check`, `composer va
 GitHub Actions run [50306337083](https://github.com/gouveatech/persistence/actions/runs/50306337083), for release preparation commit `1a4913cd0afece0e1d8f25d94a2b02706248743d`, completed **15/15 jobs successfully**. This included PHP 8.1–8.5 on Ubuntu and Windows, plus MySQL 8.4 integration on PHP 8.1–8.5.
 
 GitHub Actions run [50312117777](https://github.com/gouveatech/persistence/actions/runs/50312117777), for the first documentary closeout commit `d77c7480525abb119d984a6eb354970a47d86739`, also completed **15/15 jobs successfully**.
+
+GitHub Actions run [50312762398](https://github.com/gouveatech/persistence/actions/runs/50312762398), for report commit `1cbf6ab5fc55ccc36bbb3d50d33e1aa8456d044b`, completed **15/15 jobs successfully**.
 
 The public Composer invocation emitted a notice that the installed Composer executable was outdated. Installation still completed successfully, the correct locked package was downloaded, and the dependency audit reported no advisories. No global Composer update was made.
 
