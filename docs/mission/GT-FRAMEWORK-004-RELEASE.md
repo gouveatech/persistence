@@ -1,6 +1,6 @@
 # GT-FRAMEWORK-004-RELEASE — Persistence v0.1.0
 
-**Status: public release and Packagist installation verified.** This report records the release closeout checkpoint; the Packagist automatic-update signal is being checked against the documentary push below.
+**Status: complete.** GitHub release, Packagist publication, automatic package refresh, independent public installation, and integration checks are verified.
 
 Date: 2026-12-18
 
@@ -31,7 +31,7 @@ The public [Packagist metadata](https://repo.packagist.org/p2/gouveatech/persist
 - Source: `https://github.com/gouveatech/persistence.git`, reference `1a4913cd0afece0e1d8f25d94a2b02706248743d`.
 - Dist: GitHub zipball, reference `1a4913cd0afece0e1d8f25d94a2b02706248743d`.
 
-The source and dist references both match the annotated tag target. Packagist’s public metadata does not expose whether a GitHub update webhook is enabled. Before the final report push, `dev-main` pointed to `364532804e840dc957c61708016185ef9e28125e`; the post-push `dev-main` reference will be checked as the observable automatic-update signal.
+The source and dist references both match the annotated tag target. Before the documentary push, Packagist’s `dev-main` reference was `364532804e840dc957c61708016185ef9e28125e`. After the normal push of report commit `d77c7480525abb119d984a6eb354970a47d86739`, Packagist’s public package metadata advanced `dev-main` to that commit at `2026-12-18T11:08:38-03:00`. This confirms that the GitHub push automatically refreshed the Packagist package.
 
 ## Public consumer installation
 
@@ -70,10 +70,12 @@ Before tag creation, the release candidate passed `composer check`, `composer va
 
 GitHub Actions run [50306337083](https://github.com/gouveatech/persistence/actions/runs/50306337083), for release preparation commit `1a4913cd0afece0e1d8f25d94a2b02706248743d`, completed **15/15 jobs successfully**. This included PHP 8.1–8.5 on Ubuntu and Windows, plus MySQL 8.4 integration on PHP 8.1–8.5.
 
+GitHub Actions run [50312117777](https://github.com/gouveatech/persistence/actions/runs/50312117777), for the first documentary closeout commit `d77c7480525abb119d984a6eb354970a47d86739`, also completed **15/15 jobs successfully**.
+
 The public Composer invocation emitted a notice that the installed Composer executable was outdated. Installation still completed successfully, the correct locked package was downloaded, and the dependency audit reported no advisories. No global Composer update was made.
 
 ## Limitations and closeout status
 
 The release documentation records the known migration limitations N1–N10, including partial MySQL DDL failure and reconciliation, anonymous migration instances, validation order, highest-version rollback semantics, server-wide MySQL lock scope, protection of connection credentials and exception diagnostics, lock-release error reporting, test-coverage boundaries, and batch failure reporting.
 
-At this checkpoint, the GitHub Release, Packagist version and metadata, source/dist correspondence, public install, package integrations, and release-preparation CI are verified. The automatic-update check and CI for this documentary closeout commit remain pending; the final report update will record their results.
+The release is stable and available from GitHub and Packagist. The tag and its source/dist references remain fixed at the approved release documentation commit. The public Packagist installation and SQLite/Core/DataLayer/HTTP/MVC integration checks passed. The automatic update was verified when Packagist advanced `dev-main` after the normal GitHub push. The working branch was synchronized with `origin/main` before this final report amendment; this amendment contains documentation only.
