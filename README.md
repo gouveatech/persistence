@@ -2,7 +2,7 @@
 
 Persistence integration and database migration tools for the GouveaTech PHP Framework, built on the GouveaTech DataLayer.
 
-This repository contains the first implementation candidate. No stable Persistence version has been published; the candidate is awaiting independent review.
+The first stable release is **v0.1.0**, published on **December 18, 2026**. This package integrates the framework's Core with the existing DataLayer and provides explicit database migration tools.
 
 ## Requirements
 
@@ -14,17 +14,17 @@ This repository contains the first implementation candidate. No stable Persisten
 - MySQL is the primary supported database. SQLite is supported for tests and compatible application workloads.
 - MIT license.
 
-The currently published DataLayer 0.1.0 tag is marked as a GitHub prerelease. This candidate targets its public API and records that dependency state for independent review.
+Runtime Composer dependencies are `gouveatech/core:^0.1.0` and `gouveatech/datalayer:^0.1.0`. PDO drivers are selected by the application: install `pdo_mysql` for MySQL or `pdo_sqlite` for SQLite. The optional `gouveatech/multitenant` package can be installed separately to use the explicit tenant connection resolver.
 
 ## Installation
 
-There is no stable Packagist version yet. After a reviewed stable tag is published, install it with Composer:
+Install the stable release from Packagist:
 
 ~~~sh
-composer require gouveatech/persistence:^0.1
+composer require gouveatech/persistence:0.1.0
 ~~~
 
-To work on this candidate, clone the GitHub repository and run Composer from its root:
+To run the examples from a source checkout, install its development dependencies:
 
 ~~~sh
 composer install
@@ -35,7 +35,7 @@ The Quick Start uses an in-memory SQLite database and synthetic data.
 
 ## Quick Start
 
-The executable example boots Core, registers the Persistence provider, runs a versioned migration, performs CRUD through DataLayer, commits a transaction, and handles a database error without printing driver diagnostics:
+From the package checkout, the Quick Start boots Core, registers the Persistence provider, runs a versioned migration, performs CRUD through DataLayer, commits a transaction, and handles a database error without printing driver diagnostics:
 
 ~~~sh
 composer quickstart
