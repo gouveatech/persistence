@@ -1,6 +1,6 @@
 # GT-FRAMEWORK-004 — Persistence and migrations
 
-**Status:** local candidate complete; awaiting public repository creation, push, remote CI, and independent review. This report does not declare the package ready for audit.
+**Status:** candidate pushed; the complete 15-job CI passed. The package is ready for focused independent review. No stable version has been published.
 
 ## Candidate
 
@@ -11,9 +11,9 @@
 - Code candidate: `d5734106e0db044f1d3545f7ce07b4ccc13b5f12` (`feat: add persistence integration and migrations`)
 - Branch: `main`
 - Repository path: `C:\xampp\htdocs\gouveatech\persistence`
-- Remote: `origin` points to `https://github.com/gouveatech/persistence.git`. The owner-created repository was confirmed public on 2026-12-18, with the mission description and an empty `main` branch; `git fetch origin` completed without finding remote refs.
+- Remote: `origin` points to `https://github.com/gouveatech/persistence.git`. The owner-created repository was confirmed public on 2026-12-18 with the mission description. `main` contains the pushed candidate and report commits; the code candidate is an ancestor of the branch head.
 
-The initial mission-authorized GitHub lookup returned HTTP 404. The owner then created the repository; the follow-up API check confirmed its visibility, description, and empty state. The available GitHub connector has no repository-creation operation, and `gh` CLI is not installed. No push or remote CI run has occurred yet. The candidate remains unpublished and has no version tag, GitHub Release, or Packagist entry.
+The initial mission-authorized GitHub lookup returned HTTP 404. The owner then created the repository; follow-up API checks confirmed its visibility, description, and initial empty state. Normal pushes published the candidate and documentation to `main`. The package remains unpublished and has no version tag, GitHub Release, or Packagist entry, as required by this mission.
 
 ## Reused public packages
 
@@ -59,14 +59,15 @@ These are local results. They do not substitute for remote CI or the MySQL servi
 
 ## CI and audit readiness
 
-The checked-in workflow defines ten quality jobs for PHP 8.1–8.5 on Ubuntu and Windows, plus five MySQL 8.4 integration jobs for PHP 8.1–8.5 on Ubuntu. The MySQL jobs require a disposable test database and cannot silently skip their MySQL tests. None of these GitHub Actions jobs has run because the public repository is absent and no remote is configured.
+The checked-in workflow defines ten quality jobs for PHP 8.1–8.5 on Ubuntu and Windows, plus five MySQL 8.4 integration jobs for PHP 8.1–8.5 on Ubuntu. All 15 jobs completed successfully for the pushed candidate branch head `89085ec7a51edbc135eca2101fa46fd68231fd63`.
 
-An independent review has not been requested from the reviewer because the mission requires a pushed candidate and completed CI first. The candidate is **not yet ready for independent audit** under the mission's closure criteria.
+[GitHub Actions run 50279902691](https://github.com/gouveatech/persistence/actions/runs/50279902691) — **15/15 jobs passed**, including all five required MySQL integration jobs. The workflow run's tested branch head included code candidate `d5734106e0db044f1d3545f7ce07b4ccc13b5f12`.
+
+The candidate is **ready for focused independent review**. Its code SHA is `d5734106e0db044f1d3545f7ce07b4ccc13b5f12`; the review should retain that exact candidate SHA while treating later commits as documentation-only.
 
 ## Remaining work and disposition
 
-1. Push `main` normally to the verified empty remote.
-2. Obtain successful results for all 15 defined CI jobs, including real MySQL integration.
-3. After CI passes, update this report with the run URL and results in a documentation-only commit, push it normally, and submit the exact code and report SHAs for the focused independent audit.
+1. Submit code candidate `d5734106e0db044f1d3545f7ce07b4ccc13b5f12` and its report for focused independent review.
+2. Keep this release out of scope: no tag, GitHub Release, stable version, or Packagist publication is authorized by this mission.
 
 No stable version, tag, release, Packagist publication, or other framework component was created or changed in this mission.
