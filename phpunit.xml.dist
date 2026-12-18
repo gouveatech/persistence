@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         failOnRisky="true"
+         failOnWarning="true">
+    <testsuites>
+        <testsuite name="GouveaTech Persistence">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <env name="GT_PERSISTENCE_MYSQL_DSN" value="" force="false"/>
+        <env name="GT_PERSISTENCE_MYSQL_USER" value="" force="false"/>
+        <env name="GT_PERSISTENCE_MYSQL_PASSWORD" value="" force="false"/>
+    </php>
+</phpunit>

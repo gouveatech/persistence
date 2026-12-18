@@ -1,0 +1,76 @@
+{
+  "name": "gouveatech/persistence",
+  "description": "Persistence integration and database migration tools for the GouveaTech PHP Framework, built on the GouveaTech DataLayer.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["database", "migrations", "persistence", "php", "framework"],
+  "homepage": "https://github.com/gouveatech/persistence",
+  "authors": [
+    {
+      "name": "Angelo Gouvea",
+      "homepage": "https://github.com/gouveatech"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/gouveatech/persistence/issues",
+    "source": "https://github.com/gouveatech/persistence",
+    "security": "https://github.com/gouveatech/persistence/security/policy"
+  },
+  "require": {
+    "php": ">=8.1 <8.6",
+    "gouveatech/core": "^0.1.0",
+    "gouveatech/datalayer": "^0.1.0"
+  },
+  "suggest": {
+    "ext-pdo_mysql": "Required when connecting to MySQL.",
+    "ext-pdo_sqlite": "Required when connecting to SQLite.",
+    "gouveatech/multitenant": "^0.1.0 for explicit tenant-to-connection mapping."
+  },
+  "require-dev": {
+    "gouveatech/http": "^0.1.0",
+    "gouveatech/multitenant": "^0.1.0",
+    "gouveatech/mvc": "^0.1.0",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^10.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "GouveaTech\\Persistence\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "GouveaTech\\Persistence\\Tests\\": "tests/",
+      "GouveaTech\\Persistence\\Examples\\Mvc\\": "examples/mvc/src/"
+    }
+  },
+  "scripts": {
+    "validate-metadata": "composer validate --strict",
+    "lint": "php scripts/lint.php",
+    "test": "phpunit --configuration phpunit.xml.dist",
+    "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+    "security-audit": "composer audit --locked",
+    "demo": "php examples/integration/bin/demo.php",
+    "demo:mvc": "php examples/mvc/bin/demo.php",
+    "quickstart": "@demo",
+    "check": [
+      "@validate-metadata",
+      "@lint",
+      "@test",
+      "@analyse",
+      "@security-audit",
+      "@demo",
+      "@demo:mvc"
+    ]
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {},
+    "platform-check": true,
+    "platform": {
+      "php": "8.1.0"
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

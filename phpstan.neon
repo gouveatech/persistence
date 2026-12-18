@@ -1,0 +1,9 @@
+parameters:
+  level: max
+  phpVersion: 80100
+  paths:
+    - src
+    - tests
+    - examples
+  checkUninitializedProperties: true
+  reportUnmatchedIgnoredErrors: true
