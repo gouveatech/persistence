@@ -1,89 +1,79 @@
-# GT-FRAMEWORK-004-RELEASE — publication checkpoint
+# GT-FRAMEWORK-004-RELEASE — Persistence v0.1.0
 
-**Status: incomplete, blocked on GitHub Release creation and Packagist registration.** The approved code, release documentation, annotated tag, local verification, and CI are ready. This checkpoint does not claim a completed stable publication or public installation.
+**Status: public release and Packagist installation verified.** This report records the release closeout checkpoint; the Packagist automatic-update signal is being checked against the documentary push below.
 
-## Approved candidate and preserved trees
+Date: 2026-12-18
+
+## Approved code and release identity
 
 - Approved code candidate: `0b3543a1f84d1192ef3f3a5f8c86427e98ed669b`.
-- Independent approval report: `d20de45ad79945a46db5d20162a14b31387b4b12` (`docs/mission/GT-FRAMEWORK-004-REAUDIT-002.md`).
-- Documentation preparation commit: `1a4913cd0afece0e1d8f25d94a2b02706248743d`.
-- Annotated tag target: `1a4913cd0afece0e1d8f25d94a2b02706248743d`.
-- Annotated tag object: `cd27fb554701e49d70c78273b422ed5960a8730e` (`v0.1.0`).
-- Tag was pushed normally to `https://github.com/gouveatech/persistence`; it was absent before creation and has not been moved or recreated.
+- Independent approval report commit: `d20de45ad79945a46db5d20162a14b31387b4b12`.
+- Release documentation commit: `1a4913cd0afece0e1d8f25d94a2b02706248743d`.
+- Annotated `v0.1.0` tag object: `cd27fb554701e49d70c78273b422ed5960a8730e`.
+- Tag target and approved publication commit: `1a4913cd0afece0e1d8f25d94a2b02706248743d`.
+- The tag was not moved or recreated. Its GitHub ref resolves to the same annotated tag object and target commit.
 
-Tree identity against the approved candidate was confirmed before publication:
+The `src/`, `tests/`, `composer.json`, `composer.lock`, CI workflow, and examples trees match the approved candidate. The release preparation commit changed only `README.md` and `CHANGELOG.md`; the release report is the only file changed in this closeout.
 
-| Path | Tree/blob SHA | Identical to approved candidate |
-|---|---|---|
-| `src/` | `fb452fb25b4e081c329075b9e8450f698c19243e` | Yes |
-| `tests/` | `97c02073cde7cb4352ab2316826bd5b7382104ee` | Yes |
-| `composer.json` | `0697d7b65c9ece36076f55ed9444f8037afe9801` | Yes |
-| `composer.lock` | `50e2bea85f6e75babd928160fd3170c1321264b8` | Yes |
-| `.github/workflows/ci.yml` | `70a075cb161e91630e0f0c78007b1fd4427b4286` | Yes |
-| `examples/` | `9fbe162fd0d2e50e716b9161e899c0a6d2bf69c2` | Yes |
+## GitHub Release
 
-Only `README.md` and `CHANGELOG.md` changed in the preparatory commit. No code, tests, dependency manifests, workflows, or examples changed.
+The [GitHub Release v0.1.0](https://github.com/gouveatech/persistence/releases/tag/v0.1.0) is published as **GouveaTech Persistence v0.1.0**. GitHub’s `/releases/latest` endpoint resolves to this release. It is stable, not a draft, and not a prerelease.
 
-## Documentation and local verification
+## Packagist publication and metadata
 
-The README now identifies v0.1.0, the release date, PHP 8.1–8.5 requirements, runtime dependencies, Composer installation, Quick Start, delivered features, and limitations N1–N10. The changelog records the stable release and delivered functionality. Documentation remains in English.
+The public package is [gouveatech/persistence](https://packagist.org/packages/gouveatech/persistence), and Packagist indexes `v0.1.0`.
 
-The published Quick Start command, `composer quickstart`, was run before tag creation and passed using in-memory SQLite and synthetic data.
+The public [Packagist metadata](https://repo.packagist.org/p2/gouveatech/persistence.json) reports:
 
-Local PHP 8.5.13 checks passed:
+- License: MIT.
+- PHP: `>=8.1 <8.6`.
+- Runtime dependencies: `gouveatech/core:^0.1.0` and `gouveatech/datalayer:^0.1.0`.
+- Source: `https://github.com/gouveatech/persistence.git`, reference `1a4913cd0afece0e1d8f25d94a2b02706248743d`.
+- Dist: GitHub zipball, reference `1a4913cd0afece0e1d8f25d94a2b02706248743d`.
 
-- `composer check`.
-- `composer validate --strict`.
-- `composer audit` and the locked audit in `composer check`: no advisories.
-- PHPUnit: 27 tests, 50 assertions, 8 skips (no local MySQL DSN and platform-specific fixtures unavailable on Windows).
-- PHPStan: no errors.
-- Quick Start and MVC demo.
-- GouveaTech Code Audit: 0 findings across the two changed documentation files.
-- Git authorship audit: 0 findings; approved Angelo Gouvea identity; no AI coauthor or signature.
+The source and dist references both match the annotated tag target. Packagist’s public metadata does not expose whether a GitHub update webhook is enabled. Before the final report push, `dev-main` pointed to `364532804e840dc957c61708016185ef9e28125e`; the post-push `dev-main` reference will be checked as the observable automatic-update signal.
 
-GitHub Actions run [50306337083](https://github.com/gouveatech/persistence/actions/runs/50306337083), on prep commit `1a4913cd0afece0e1d8f25d94a2b02706248743d`, passed **15/15 jobs**, including PHP 8.1–8.5 on Ubuntu and Windows and MySQL 8.4 across all five PHP versions.
+## Public consumer installation
 
-## GitHub Release status
+Created an isolated consumer at `C:\Users\User\AppData\Local\Temp\gouveatech-persistence-public-0.1.0-20261218`. The directory owner SID matched the process SID before creation. Composer used a fresh, isolated home and cache; the consumer had no repository overrides, and global Composer configuration had no custom repositories.
 
-No GitHub Release exists yet. The GitHub connector available in this environment provides read-only access to Releases and does not expose a release-creation operation; `gh` CLI is not installed. The tag itself is published, but the release URL and Latest/stable Release settings cannot be verified until the owner creates the Release through GitHub.
-
-Suggested release title: **GouveaTech Persistence v0.1.0**. Use the existing `v0.1.0` tag, mark it as the latest stable release, and leave draft and prerelease unchecked.
-
-### Prepared release notes
-
-GouveaTech Persistence v0.1.0 is the first stable release of the persistence integration for the GouveaTech PHP Framework.
-
-Highlights:
-
-- Core service provider with lazy DataLayer connection creation and per-work-unit connection registries.
-- MySQL and SQLite migration discovery, history, SHA-256 checksums, migration locks, and highest-version rollback.
-- Optional explicit tenant-to-connection mapping through GouveaTech Multitenant; no automatic row filtering.
-- Synthetic Quick Start and MVC integration examples.
-- PHP 8.1–8.5 support; MIT license.
-
-Requirements: PHP `>=8.1 <8.6`, GouveaTech Core `^0.1.0`, GouveaTech DataLayer `^0.1.0`, PDO, and a PDO driver for the selected database.
-
-Install with Composer:
+Executed the requested command:
 
 ```sh
 composer require gouveatech/persistence:0.1.0
 ```
 
-See the README for migration, security, tenancy, and N1–N10 limitations. MySQL DDL may partially commit; inspect and reconcile the database before retrying a failed migration.
+Composer downloaded and installed `gouveatech/persistence v0.1.0`, `gouveatech/core v0.1.0`, `gouveatech/datalayer v0.1.0`, and `psr/container 2.0.2` from Packagist. The generated lock entry for Persistence records GitHub source and dist references equal to the tag target. No path repository, symlink, local package copy, or development dependency substituted for Persistence.
 
-## Packagist and public installation status
+For the MVC check, the same consumer installed `gouveatech/http:0.1.0` and `gouveatech/mvc:0.1.0` from Packagist. No local repository was used. Composer reported no security advisories for the installed dependency set.
 
-An anonymous public metadata request to `https://repo.packagist.org/packages/gouveatech/persistence.json` returned HTTP 404 both before and after the tag push. No Packagist version or automatic update configuration exists yet. The public install command `composer require gouveatech/persistence:0.1.0` cannot succeed until the repository is registered.
+## Public package integration checks
 
-The mission explicitly directs the owner to submit the repository manually when required. Submit `https://github.com/gouveatech/persistence` at [Packagist package submission](https://packagist.org/packages/submit), and enable/configure the GitHub update hook if offered. No credentials were requested or used for this step.
+Ran `public-install-integration.php` from the isolated consumer, loading all framework packages from its Composer `vendor/` directory. The harness used synthetic records and in-memory or disposable SQLite databases only. It passed checks for:
 
-Since Packagist has no package entry, an independent Packagist-only consumer install and the requested public integration checks have not been run. No path repository, local copy, symlink, or production database was used.
+- PSR-4 autoloading of the installed Persistence classes.
+- Core boot and Persistence service-provider registration.
+- Default connection resolution and connection caching within a work unit.
+- Separate connection registries across work units, with a closed registry rejected after scope shutdown.
+- Published migration application, idempotent reapplication, migration history, and 64-character SHA-256 checksum.
+- `rollbackLast()`, removal of the migrated table, and safe reapplication.
+- DataLayer CRUD and transaction commit.
+- Migration discovery under a directory containing `releases[1]`, deterministic ordering for the same timestamp with `a1` and `a_` suffixes, correct rollback selection, and preservation of the lower migration.
+- Acceptance of an empty migration directory and typed rejection of a missing directory.
+- HTTP/MVC route integration using the installed example controller and view; the request returned HTTP 200 and escaped database content.
 
-## Remaining steps
+The published Quick Start command `composer quickstart` passed before tag creation using in-memory SQLite and synthetic data. The public consumer harness repeated those migration, DataLayer, and Core operations against the Packagist-installed package. The public consumer checks ran on PHP 8.5.13 for Windows; MySQL was not used in this isolated consumer.
 
-1. Create the GitHub Release using the already-published `v0.1.0` tag and prepared English notes above.
-2. Register `gouveatech/persistence` manually on Packagist and configure automatic GitHub updates.
-3. Verify Packagist recognizes v0.1.0, then install it in a clean temporary consumer using only Packagist and run the requested integration checks.
-4. Update this report with the release URL, Packagist version/source/dist evidence, public consumer results, report commit SHA, and CI result.
+## Quality and CI
 
-At this checkpoint, `main` matched `origin/main`, the worktree was clean, no release or Packagist package existed, and no release tag had been changed after publication.
+Before tag creation, the release candidate passed `composer check`, `composer validate --strict`, `composer audit --locked`, PHPUnit, PHPStan, the Quick Start, and the MVC demo. PHPUnit reported 27 tests and 50 assertions; 8 tests were skipped because a local MySQL DSN and Linux-only fixtures were unavailable. PHPStan reported no errors, and Composer reported no advisories. The release documentation Code Audit and Git authorship audit had no findings.
+
+GitHub Actions run [50306337083](https://github.com/gouveatech/persistence/actions/runs/50306337083), for release preparation commit `1a4913cd0afece0e1d8f25d94a2b02706248743d`, completed **15/15 jobs successfully**. This included PHP 8.1–8.5 on Ubuntu and Windows, plus MySQL 8.4 integration on PHP 8.1–8.5.
+
+The public Composer invocation emitted a notice that the installed Composer executable was outdated. Installation still completed successfully, the correct locked package was downloaded, and the dependency audit reported no advisories. No global Composer update was made.
+
+## Limitations and closeout status
+
+The release documentation records the known migration limitations N1–N10, including partial MySQL DDL failure and reconciliation, anonymous migration instances, validation order, highest-version rollback semantics, server-wide MySQL lock scope, protection of connection credentials and exception diagnostics, lock-release error reporting, test-coverage boundaries, and batch failure reporting.
+
+At this checkpoint, the GitHub Release, Packagist version and metadata, source/dist correspondence, public install, package integrations, and release-preparation CI are verified. The automatic-update check and CI for this documentary closeout commit remain pending; the final report update will record their results.
