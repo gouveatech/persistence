@@ -130,7 +130,7 @@ DataLayer transactions do not support nesting or savepoints. Do not call manual 
 
 ## Migrations
 
-Migration files are trusted PHP code named with a UTC timestamp and a lowercase description, for example 20261218000100_create_notes.php. Each file must return a MigrationInterface instance with up() and down() methods.
+Migration files are trusted PHP code named with a UTC timestamp and a lowercase description, for example 20261218000100_create_notes.php. Each file must return a fresh anonymous `MigrationInterface` instance with `up()` and `down()` methods. Use `return new class implements MigrationInterface`; avoid named migration classes because repeated discovery uses `require` and can redeclare a named class in the same PHP process.
 
 ~~~php
 return new class implements MigrationInterface {
@@ -156,13 +156,28 @@ $appliedIds = $runner->migrate();
 $rolledBackId = $runner->rollbackLast();
 ~~~
 
-The runner sorts versions deterministically, stores each applied ID and SHA-256 checksum in gouveatech_schema_migrations, rejects missing or changed applied migration files, and returns the IDs it applies. Rollback runs only the most recently applied migration's down() method and then removes its history row.
+The runner sorts versions deterministically, stores each applied ID and SHA-256 checksum in `gouveatech_schema_migrations`, rejects missing or changed applied migration files, and returns the IDs it applies. `rollbackLast()` runs `down()` for the highest-version ID still recorded as applied, using PHP string ordering, and then removes that history row. This means the selected migration is not necessarily the one applied latest by wall-clock time if older migration files are introduced later.
 
 Concurrent MySQL runners use the MySQL advisory lock GET_LOCK and release it in a finally path. The current lock name serializes Persistence migrations across databases on the same MySQL server. SQLite uses BEGIN IMMEDIATE with a bounded busy timeout so another writer cannot pass the same migration check concurrently.
 
-MySQL may implicitly commit DDL. The runner does not wrap MySQL migrations in a transaction or claim atomicity. If a MySQL migration fails after some DDL has committed, its history row is not written; inspect and reconcile the database before retrying. A rollback can also partially change MySQL schema before failing. SQLite migrations run inside a write transaction, but application code should still review driver-specific DDL behavior.
+MySQL may implicitly commit DDL. The runner does not wrap MySQL migrations in a transaction or claim atomicity. If a MySQL migration fails after some DDL has committed, its history row is not written and another `migrate()` call starts that migration's `up()` from the beginning. **Inspect and reconcile the schema and data before retrying.** Persistence has no automatic recovery for partial MySQL migrations; write `up()` operations to be safely repeatable where practical. A rollback can also partially change MySQL schema before failing. SQLite migrations run inside a write transaction, but application code should still review driver-specific DDL behavior.
 
-Migration files execute PHP when discovered. Keep the configured directory under application control, review migrations before running them, and do not accept uploaded or user-generated migration files. The runner records safe public error messages; previous exceptions may contain driver diagnostics and belong only in trusted logs.
+Migration files execute PHP when discovered. Keep the configured directory under application control, review migrations before running them, and do not accept uploaded or user-generated migration files. Discovery validates and loads files in sorted order; a valid migration may be loaded before a later invalid filename is rejected. The runner records safe public error messages; previous exceptions may contain driver diagnostics and belong only in trusted logs.
+
+### Known migration limitations and deferred improvements
+
+These contracts and gaps are known in this release; none implies automatic repair or a broader migration guarantee:
+
+- **N1 — Partial MySQL failure:** a failed migration may leave committed DDL or data without a history row. Inspect and reconcile the database before retrying; there is no persisted in-progress state or automatic recovery.
+- **N2 — Migration class loading:** return an anonymous migration instance. Requiring a file with a named class more than once can cause a fatal class redeclaration.
+- **N3 — Validation order:** migration files are loaded while their names are validated. Earlier valid files may execute during discovery before a later invalid name stops the scan. Pre-validating the complete file list is a possible improvement.
+- **N4 — Rollback selection:** `rollbackLast()` selects the highest applied migration ID in PHP string order, not by `applied_at` or actual execution chronology.
+- **N5 — MySQL lock scope:** the advisory lock name is server-wide, so migrations against different schemas on the same MySQL server serialize. Schema-specific lock names may be considered later.
+- **N6 — Connection credentials in objects:** `ConnectionConfig`, `ConnectionFactory`, and `PersistenceServiceProvider` instances may contain database credentials. Do not serialize or `var_export()` these objects, dump/export them, or write them to logs.
+- **N7 — Chained exception diagnostics:** previous PDO exceptions and traces can contain connection arguments, including a password on PHP 8.1 when exception arguments are enabled. Expose only sanitized public messages; do not log or return previous exception objects or traces to untrusted users.
+- **N8 — MySQL lock release failure:** a failed `RELEASE_LOCK` can be surfaced as `MigrationLockException` and obscure the active migration error at the top level. The exception chain is diagnostic data and must remain private.
+- **N9 — Test coverage boundary:** regression coverage includes wildcard directory names, Linux symbolic-link rejection, and MySQL collation ordering. Adversarial traversal cases and coordination between separate migration processes remain candidates for more coverage.
+- **N10 — Batch failure reporting:** when a later migration in a batch fails, earlier migrations may already be recorded as applied, but `MigrationExecutionException` does not list those earlier IDs. Check the migration history before retrying the batch.
 
 ## Multitenancy
 

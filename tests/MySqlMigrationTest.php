@@ -89,6 +89,63 @@ final class MySqlMigrationTest extends PersistenceTestCase
         self::assertSame(0, $this->tableCount($table));
     }
 
+    public function test_mysql_unicode_collation_rolls_back_highest_php_ordered_version(): void
+    {
+        $connection = $this->requiredRegistry()->connection();
+        $history = $connection->quoteIdentifier('gouveatech_schema_migrations');
+        $events = 'gt_persist_rollback_order_' . bin2hex(random_bytes(4));
+        $quotedEvents = $connection->quoteIdentifier($events);
+        $this->tables[] = $events;
+
+        $connection->executeStatement(
+            'CREATE TABLE ' . $history . ' ('
+            . 'migration_id VARCHAR(191) NOT NULL PRIMARY KEY, '
+            . 'checksum CHAR(64) NOT NULL, '
+            . 'applied_at VARCHAR(32) NOT NULL'
+            . ') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci',
+        );
+        $connection->executeStatement(
+            'CREATE TABLE ' . $quotedEvents . ' ('
+            . 'migration_id VARCHAR(191) NOT NULL PRIMARY KEY'
+            . ') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci',
+        );
+
+        $firstId = '20261218060101_a1';
+        $secondId = '20261218060101_a_';
+        $directory = $this->migrationDirectory();
+        $this->writeMigration(
+            $directory,
+            '20261218060101',
+            'a1',
+            ['INSERT INTO ' . $quotedEvents . ' (migration_id) VALUES (' . var_export($firstId, true) . ')'],
+            ['DELETE FROM ' . $quotedEvents . ' WHERE migration_id = ' . var_export($firstId, true)],
+        );
+        $this->writeMigration(
+            $directory,
+            '20261218060101',
+            'a_',
+            ['INSERT INTO ' . $quotedEvents . ' (migration_id) VALUES (' . var_export($secondId, true) . ')'],
+            ['DELETE FROM ' . $quotedEvents . ' WHERE migration_id = ' . var_export($secondId, true)],
+        );
+        $runner = new MigrationRunner($this->requiredRegistry(), $directory);
+
+        self::assertSame([$firstId, $secondId], $runner->migrate());
+        self::assertSame(
+            [$secondId, $firstId],
+            array_column($connection->select('SELECT migration_id FROM ' . $history . ' ORDER BY migration_id'), 'migration_id'),
+            'utf8mb4_unicode_ci must return the order that exposed the original rollback defect.',
+        );
+        self::assertSame($secondId, $runner->rollbackLast());
+        self::assertSame(
+            [$firstId],
+            array_column($connection->select('SELECT migration_id FROM ' . $quotedEvents . ' ORDER BY migration_id'), 'migration_id'),
+        );
+        self::assertSame(
+            [$firstId],
+            array_column($connection->select('SELECT migration_id FROM ' . $history . ' ORDER BY migration_id'), 'migration_id'),
+        );
+    }
+
     public function test_mysql_advisory_lock_rejects_a_second_migration_runner(): void
     {
         $table = 'gt_persist_lock_' . bin2hex(random_bytes(4));

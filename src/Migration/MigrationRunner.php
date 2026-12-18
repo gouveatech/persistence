@@ -77,7 +77,7 @@ final class MigrationRunner
         });
     }
 
-    /** Roll back the most recently applied migration, or return null when none are applied. */
+    /** Roll back the highest-version applied migration, or return null when none are applied. */
     public function rollbackLast(): ?string
     {
         $migrations = $this->discoverer->discover($this->directory);
@@ -249,6 +249,8 @@ final class MigrationRunner
             }
             $applied[$id] = $checksum;
         }
+
+        ksort($applied, SORT_STRING);
 
         return $applied;
     }

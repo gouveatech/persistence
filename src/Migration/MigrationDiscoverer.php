@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace GouveaTech\Persistence\Migration;
 
 use DateTimeImmutable;
+use FilesystemIterator;
 use GouveaTech\Persistence\Exception\MigrationDiscoveryException;
+use SplFileInfo;
 use Throwable;
 
 /** Loads explicitly named PHP migration files in deterministic version order. */
@@ -21,10 +23,23 @@ final class MigrationDiscoverer
             throw new MigrationDiscoveryException('The migration directory does not exist.');
         }
 
-        $files = glob($root . DIRECTORY_SEPARATOR . '*.php');
-        if ($files === false) {
-            throw new MigrationDiscoveryException('The migration directory could not be read.');
+        $files = [];
+        try {
+            $iterator = new FilesystemIterator($root, FilesystemIterator::SKIP_DOTS);
+            foreach ($iterator as $entry) {
+                if (!$entry instanceof SplFileInfo || $entry->getExtension() !== 'php') {
+                    continue;
+                }
+                if (!$entry->isFile() && !$entry->isLink()) {
+                    continue;
+                }
+
+                $files[] = $entry->getPathname();
+            }
+        } catch (Throwable $failure) {
+            throw new MigrationDiscoveryException('The migration directory could not be read.', 0, $failure);
         }
+        sort($files, SORT_STRING);
 
         $migrations = [];
         $rootPrefix = rtrim($root, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;

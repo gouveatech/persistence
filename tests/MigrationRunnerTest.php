@@ -83,6 +83,42 @@ final class MigrationRunnerTest extends PersistenceTestCase
         }
     }
 
+    public function test_rollback_last_uses_highest_version_with_sqlite_collation(): void
+    {
+        $firstId = '20261218060101_a1';
+        $secondId = '20261218060101_a_';
+        $directory = $this->migrationDirectory();
+        $registry = $this->sqliteRegistry();
+        $connection = $registry->connection();
+        $connection->executeStatement('CREATE TABLE rollback_order_events (migration_id VARCHAR(191) PRIMARY KEY)');
+        $this->writeMigration(
+            $directory,
+            '20261218060101',
+            'a1',
+            ["INSERT INTO rollback_order_events (migration_id) VALUES ('" . $firstId . "')"],
+            ["DELETE FROM rollback_order_events WHERE migration_id = '" . $firstId . "'"],
+        );
+        $this->writeMigration(
+            $directory,
+            '20261218060101',
+            'a_',
+            ["INSERT INTO rollback_order_events (migration_id) VALUES ('" . $secondId . "')"],
+            ["DELETE FROM rollback_order_events WHERE migration_id = '" . $secondId . "'"],
+        );
+
+        try {
+            $runner = new MigrationRunner($registry, $directory);
+            self::assertSame([$firstId, $secondId], $runner->migrate());
+            self::assertSame($secondId, $runner->rollbackLast());
+            self::assertSame(
+                [$firstId],
+                array_column($connection->select('SELECT migration_id FROM rollback_order_events ORDER BY migration_id'), 'migration_id'),
+            );
+        } finally {
+            $registry->close();
+        }
+    }
+
     public function test_changed_applied_migration_is_rejected_by_checksum(): void
     {
         $directory = $this->migrationDirectory();

@@ -14,6 +14,10 @@ Private vulnerability reporting must be enabled in repository settings before th
 
 Please include affected versions, reproduction steps, and impact. Do not include real credentials, customer data, or credential-bearing DSNs.
 
+## Database credentials and diagnostics
+
+Connection configuration objects can contain database usernames and passwords. Do not serialize them, call `var_export()` on them, dump or export them, or include them in logs. PDO exceptions, chained previous exceptions, and stack traces may include connection arguments on PHP 8.1 when exception arguments are enabled. Return only sanitized exception messages to clients and keep detailed diagnostics in a trusted, access-controlled channel.
+
 ## Scope
 
 Persistence integrates Core with DataLayer and provides migration execution. It does not provide authentication, authorization, secret storage, automatic HTTP migrations, or row-level tenant isolation. Applications remain responsible for those boundaries.
