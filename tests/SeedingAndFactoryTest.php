@@ -107,6 +107,29 @@ final class SeedingAndFactoryTest extends PersistenceTestCase
         }
     }
 
+    public function test_float_rejects_scaled_bounds_outside_the_integer_sampler_without_warnings(): void
+    {
+        $fake = new FakeData('float-overflow');
+        foreach ([[1.0e20, 1.1e20], [PHP_FLOAT_MAX, PHP_FLOAT_MAX]] as [$min, $max]) {
+            $warning = null;
+            set_error_handler(static function (int $severity, string $message) use (&$warning): bool {
+                $warning = $message;
+
+                return true;
+            });
+
+            try {
+                $fake->float($min, $max);
+                self::fail('Out-of-range float bounds were accepted.');
+            } catch (FactoryException) {
+            } finally {
+                restore_error_handler();
+            }
+
+            self::assertNull($warning, 'Out-of-range float bounds must not emit a PHP warning.');
+        }
+    }
+
     public function test_factories_build_rows_with_states_overrides_and_unique_sequences(): void
     {
         $fake = new FakeData(7);

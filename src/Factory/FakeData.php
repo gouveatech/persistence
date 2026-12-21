@@ -92,8 +92,14 @@ final class FakeData
             throw new FactoryException('Floats need finite bounds in order and 0-6 decimals.');
         }
         $scale = 10 ** $decimals;
-        $low = (int) ceil($min * $scale);
-        $high = (int) floor($max * $scale);
+        $scaledMin = $min * $scale;
+        $scaledMax = $max * $scale;
+        if (!is_finite($scaledMin) || !is_finite($scaledMax)
+            || $scaledMin < (float) PHP_INT_MIN || $scaledMax >= (float) PHP_INT_MAX) {
+            throw new FactoryException('Float bounds exceed the supported numeric range.');
+        }
+        $low = (int) ceil($scaledMin);
+        $high = (int) floor($scaledMax);
         if ($low > $high) {
             throw new FactoryException('No value with that many decimals lies in the range.');
         }
