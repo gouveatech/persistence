@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "570c8f80bf414c91cce9e8f4a15d0278",
+    "content-hash": "863f9ce4cb2e2ccd2bf71deefaad59ea",
     "packages": [
         {
             "name": "gouveatech/core",
@@ -65,16 +65,16 @@
         },
         {
             "name": "gouveatech/datalayer",
-            "version": "v0.1.0",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/gouveatech/datalayer.git",
-                "reference": "500d94c234f697940219ac1b8cd71d2fc5e8879a"
+                "reference": "e7afb8621115e1f781715b33d388fea5674975e3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gouveatech/datalayer/zipball/500d94c234f697940219ac1b8cd71d2fc5e8879a",
-                "reference": "500d94c234f697940219ac1b8cd71d2fc5e8879a",
+                "url": "https://api.github.com/repos/gouveatech/datalayer/zipball/e7afb8621115e1f781715b33d388fea5674975e3",
+                "reference": "e7afb8621115e1f781715b33d388fea5674975e3",
                 "shasum": ""
             },
             "require": {
@@ -85,22 +85,59 @@
                 "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^10.5"
             },
+            "default-branch": true,
             "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "0.2.x-dev"
+                }
+            },
             "autoload": {
                 "psr-4": {
                     "GouveaTech\\DataLayer\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "GouveaTech\\DataLayer\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "validate-metadata": [
+                    "composer validate --strict"
+                ],
+                "lint": [
+                    "php scripts/lint.php"
+                ],
+                "test": [
+                    "phpunit"
+                ],
+                "analyse": [
+                    "phpstan analyse --configuration=phpstan.neon --no-progress --memory-limit=1G"
+                ],
+                "security-audit": [
+                    "composer audit --locked"
+                ],
+                "consumer-check": [
+                    "php scripts/consumer-check.php"
+                ],
+                "check": [
+                    "@validate-metadata",
+                    "@lint",
+                    "@test",
+                    "@analyse",
+                    "@security-audit"
+                ]
+            },
             "license": [
                 "MIT"
             ],
             "description": "A small, framework-independent PDO data access layer for PHP.",
             "support": {
-                "issues": "https://github.com/gouveatech/datalayer/issues",
-                "source": "https://github.com/gouveatech/datalayer/tree/v0.1.0"
+                "source": "https://github.com/gouveatech/datalayer/tree/main",
+                "issues": "https://github.com/gouveatech/datalayer/issues"
             },
-            "time": "2026-12-16T14:06:02+00:00"
+            "time": "2026-12-21T17:53:06+00:00"
         },
         {
             "name": "psr/container",
@@ -157,6 +194,65 @@
         }
     ],
     "packages-dev": [
+        {
+            "name": "gouveatech/brazilian-data",
+            "version": "v0.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/gouveatech/brazilian-data.git",
+                "reference": "4a0ad75ae775f395386219cb9f542224ca064931"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/gouveatech/brazilian-data/zipball/4a0ad75ae775f395386219cb9f542224ca064931",
+                "reference": "4a0ad75ae775f395386219cb9f542224ca064931",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "GouveaTech\\BrazilianData\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Angelo Gouvêa",
+                    "homepage": "https://github.com/gouveatech"
+                }
+            ],
+            "description": "PHP library for validating, normalizing and formatting Brazilian data: CPF, numeric and alphanumeric CNPJ, postal codes (CEP), phone numbers and Pix keys. Zero runtime dependencies.",
+            "homepage": "https://github.com/gouveatech/brazilian-data",
+            "keywords": [
+                "brazil",
+                "brazilian-data",
+                "cep",
+                "cnpj",
+                "cnpj-alfanumerico",
+                "cpf",
+                "formatting",
+                "normalization",
+                "phone",
+                "pix",
+                "validation"
+            ],
+            "support": {
+                "issues": "https://github.com/gouveatech/brazilian-data/issues",
+                "security": "https://github.com/gouveatech/brazilian-data/security/policy",
+                "source": "https://github.com/gouveatech/brazilian-data"
+            },
+            "time": "2026-12-16T19:08:00+00:00"
+        },
         {
             "name": "gouveatech/http",
             "version": "v0.1.0",
@@ -2417,7 +2513,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "gouveatech/datalayer": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

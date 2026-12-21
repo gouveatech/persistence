@@ -19,7 +19,7 @@ use GouveaTech\Persistence\Migration\MigrationRunner;
 use GouveaTech\Persistence\Provider\PersistenceServiceProvider;
 use Psr\Http\Message\ServerRequestFactoryInterface;
 
-require dirname(__DIR__, 3) . '/vendor/autoload.php';
+require dirname(__DIR__, 2) . '/bootstrap.php';
 
 $databasePath = tempnam(sys_get_temp_dir(), 'gt-persistence-mvc-');
 if ($databasePath === false) {

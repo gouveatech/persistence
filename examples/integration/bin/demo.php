@@ -12,7 +12,7 @@ use GouveaTech\Persistence\Connection\ConnectionRegistry;
 use GouveaTech\Persistence\Migration\MigrationRunner;
 use GouveaTech\Persistence\Provider\PersistenceServiceProvider;
 
-require dirname(__DIR__, 3) . '/vendor/autoload.php';
+require dirname(__DIR__, 2) . '/bootstrap.php';
 
 $application = new Application();
 $application->registerProvider(new PersistenceServiceProvider([

@@ -32,8 +32,8 @@ final class ConnectionFactory
             if (!$configuration instanceof ConnectionConfig) {
                 throw new InvalidConnectionConfigurationException('Each connection must use a DataLayer ConnectionConfig.');
             }
-            if (!in_array($configuration->driver(), ['mysql', 'sqlite'], true)) {
-                throw new InvalidConnectionConfigurationException('Only MySQL and SQLite connections are supported.');
+            if (!in_array($configuration->driver(), ['mysql', 'pgsql', 'sqlite'], true)) {
+                throw new InvalidConnectionConfigurationException('Only MySQL, PostgreSQL and SQLite connections are supported.');
             }
             $validated[$name] = $configuration;
         }

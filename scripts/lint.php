@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 $root = dirname(__DIR__);
 $directories = ['src', 'tests', 'examples', 'scripts'];
+/** @var list<string> $files */
 $files = [];
 
 foreach ($directories as $directory) {
@@ -15,7 +16,7 @@ foreach ($directories as $directory) {
         new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS),
     );
     foreach ($iterator as $file) {
-        if ($file->isFile() && strtolower($file->getExtension()) === 'php') {
+        if ($file instanceof SplFileInfo && $file->isFile() && strtolower($file->getExtension()) === 'php') {
             $files[] = $file->getPathname();
         }
     }

@@ -16,22 +16,31 @@
     "source": "https://github.com/gouveatech/persistence",
     "security": "https://github.com/gouveatech/persistence/security/policy"
   },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/gouveatech/datalayer"
+    }
+  ],
   "require": {
     "php": ">=8.1 <8.6",
     "gouveatech/core": "^0.1.0",
-    "gouveatech/datalayer": "^0.1.0"
-  },
-  "suggest": {
-    "ext-pdo_mysql": "Required when connecting to MySQL.",
-    "ext-pdo_sqlite": "Required when connecting to SQLite.",
-    "gouveatech/multitenant": "^0.1.0 for explicit tenant-to-connection mapping."
+    "gouveatech/datalayer": "^0.2.0@dev"
   },
   "require-dev": {
+    "gouveatech/brazilian-data": "^0.2.0",
     "gouveatech/http": "^0.1.0",
     "gouveatech/multitenant": "^0.1.0",
     "gouveatech/mvc": "^0.1.0",
     "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^10.5"
+  },
+  "suggest": {
+    "ext-pdo_mysql": "Required when connecting to MySQL.",
+    "ext-pdo_pgsql": "Required when connecting to PostgreSQL.",
+    "ext-pdo_sqlite": "Required when connecting to SQLite.",
+    "gouveatech/brazilian-data": "^0.2.0 for validated, formatted PT-BR synthetic data (CPF, CNPJ, CEP, phones) in factories.",
+    "gouveatech/multitenant": "^0.1.0 for explicit tenant-to-connection mapping."
   },
   "autoload": {
     "psr-4": {
@@ -52,7 +61,9 @@
     "security-audit": "composer audit --locked",
     "demo": "php examples/integration/bin/demo.php",
     "demo:mvc": "php examples/mvc/bin/demo.php",
+    "demo:data": "php examples/data/bin/demo.php",
     "quickstart": "@demo",
+    "consumer-check": "php scripts/consumer-check.php",
     "check": [
       "@validate-metadata",
       "@lint",
@@ -60,7 +71,8 @@
       "@analyse",
       "@security-audit",
       "@demo",
-      "@demo:mvc"
+      "@demo:mvc",
+      "@demo:data"
     ]
   },
   "config": {
@@ -69,6 +81,11 @@
     "platform-check": true,
     "platform": {
       "php": "8.1.0"
+    }
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "0.2.x-dev"
     }
   },
   "minimum-stability": "stable",

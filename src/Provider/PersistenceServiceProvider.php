@@ -13,6 +13,7 @@ use GouveaTech\DataLayer\ConnectionConfig;
 use GouveaTech\Persistence\Connection\ConnectionFactory;
 use GouveaTech\Persistence\Connection\ConnectionRegistry;
 use GouveaTech\Persistence\Exception\PersistenceException;
+use GouveaTech\Persistence\Transaction\TransactionManager;
 
 /** Registers lazy DataLayer connection services with Core. */
 final class PersistenceServiceProvider implements ServiceProvider
@@ -40,7 +41,7 @@ final class PersistenceServiceProvider implements ServiceProvider
 
     public function register(Container $container, ConfigRepository $configuration): void
     {
-        foreach ([ConnectionFactory::class, ConnectionRegistry::class] as $id) {
+        foreach ([ConnectionFactory::class, ConnectionRegistry::class, TransactionManager::class] as $id) {
             if ($container->has($id)) {
                 throw new PersistenceException("The Core container already has an entry for '{$id}'.");
             }
@@ -56,6 +57,18 @@ final class PersistenceServiceProvider implements ServiceProvider
                 }
 
                 return new ConnectionRegistry($factory);
+            },
+            Lifetime::SCOPED,
+        );
+        $container->factory(
+            TransactionManager::class,
+            static function (Container $container): TransactionManager {
+                $registry = $container->get(ConnectionRegistry::class);
+                if (!$registry instanceof ConnectionRegistry) {
+                    throw new PersistenceException('The scoped connection registry is unavailable.');
+                }
+
+                return $registry->transactions();
             },
             Lifetime::SCOPED,
         );

@@ -2,39 +2,46 @@ name: CI
 
 on:
   push:
+    branches: [main]
+    tags: ['v*']
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   quality:
-    name: PHP ${{ matrix.php }} on ${{ matrix.os }}
+    name: PHP ${{ matrix.php }} / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         php: ['8.1', '8.2', '8.3', '8.4', '8.5']
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out source
+        uses: actions/checkout@v4
+
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: pdo_mysql, pdo_sqlite
-          coverage: none
+          extensions: dom, mbstring, pdo_mysql, pdo_pgsql, pdo_sqlite, xml, xmlwriter
           tools: composer:v2
-      - name: Validate package metadata
-        run: composer validate --strict
-      - name: Install development dependencies
-        run: composer install --no-interaction --prefer-dist
-      - name: Run package checks
+          coverage: none
+
+      - name: Install locked dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Validate, lint, test (SQLite), analyse, audit and run the examples
         run: composer check
 
-  mysql:
-    name: MySQL integration on PHP ${{ matrix.php }}
+  databases:
+    name: MySQL 8.4 + PostgreSQL 17 / PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -54,21 +61,90 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: persistence
+          POSTGRES_PASSWORD: persistence-test
+          POSTGRES_DB: gouveatech_persistence_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U persistence -d gouveatech_persistence_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
     env:
-      GT_PERSISTENCE_MYSQL_DSN: mysql:host=127.0.0.1;port=3306;dbname=gouveatech_persistence_test;charset=utf8mb4
+      GT_PERSISTENCE_MYSQL_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=gouveatech_persistence_test;charset=utf8mb4'
       GT_PERSISTENCE_MYSQL_USER: persistence
       GT_PERSISTENCE_MYSQL_PASSWORD: persistence-test
       GT_PERSISTENCE_REQUIRE_MYSQL: '1'
+      GT_PERSISTENCE_PGSQL_DSN: 'pgsql:host=127.0.0.1;port=5432;dbname=gouveatech_persistence_test'
+      GT_PERSISTENCE_PGSQL_USER: persistence
+      GT_PERSISTENCE_PGSQL_PASSWORD: persistence-test
+      GT_PERSISTENCE_REQUIRE_PGSQL: '1'
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out source
+        uses: actions/checkout@v4
+
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: pdo_mysql, pdo_sqlite
-          coverage: none
+          extensions: dom, mbstring, pdo_mysql, pdo_pgsql, pdo_sqlite, xml, xmlwriter
           tools: composer:v2
-      - name: Install development dependencies
-        run: composer install --no-interaction --prefer-dist
-      - name: Run MySQL migration and connection tests
-        run: composer test
+          coverage: none
+
+      - name: Install locked dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Run every test against real servers (a missing server fails, never skips)
+        run: vendor/bin/phpunit --fail-on-skipped
+
+  consumer:
+    name: Composer consumer / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite
+          tools: composer:v2
+          coverage: none
+
+      - name: Install the git archive in a clean project and run its examples
+        run: php scripts/consumer-check.php
+
+  code-audit:
+    name: Code Audit and Git metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Get the pinned Code Audit release
+        run: git clone --quiet --depth 1 --branch v1.1.0 https://github.com/gouveatech/gouveatech-code-audit.git "$RUNNER_TEMP/gtaudit"
+
+      - name: Scan repository content
+        run: python -X utf8 "$RUNNER_TEMP/gtaudit/gtaudit.py" scan . --fail-on low
+
+      - name: Audit commit metadata
+        run: python -X utf8 "$RUNNER_TEMP/gtaudit/gtaudit.py" git-meta --range HEAD --config .github/gtaudit-policy.json --lang en

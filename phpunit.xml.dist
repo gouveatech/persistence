@@ -15,5 +15,8 @@
         <env name="GT_PERSISTENCE_MYSQL_DSN" value="" force="false"/>
         <env name="GT_PERSISTENCE_MYSQL_USER" value="" force="false"/>
         <env name="GT_PERSISTENCE_MYSQL_PASSWORD" value="" force="false"/>
+        <env name="GT_PERSISTENCE_PGSQL_DSN" value="" force="false"/>
+        <env name="GT_PERSISTENCE_PGSQL_USER" value="" force="false"/>
+        <env name="GT_PERSISTENCE_PGSQL_PASSWORD" value="" force="false"/>
     </php>
 </phpunit>

@@ -119,7 +119,7 @@ final class ConnectionProviderTest extends PersistenceTestCase
     {
         $this->expectException(InvalidConnectionConfigurationException::class);
         new ConnectionFactory([
-            'default' => new ConnectionConfig('pgsql:host=localhost;dbname=unused'),
+            'default' => new ConnectionConfig('sqlsrv:Server=localhost;Database=unused'),
         ]);
     }
 }
