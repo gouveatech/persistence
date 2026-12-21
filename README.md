@@ -211,7 +211,7 @@ Every identifier is validated and quoted, and every default is quoted by the dri
 
 - **MySQL commits each DDL statement implicitly.** If a `create()` or `table()` call fails part-way, the earlier statements stay applied; the `SchemaException` says which statement failed. PostgreSQL and SQLite run DDL transactionally inside a migration.
 - MySQL reuses an index you create for a foreign key and drops its implicit one; such an index cannot be dropped until the foreign key is. Drop the foreign key first.
-- SQLite cannot add or drop foreign keys on an existing table, nor add a `NOT NULL` column without a default: those changes are refused (`UnsupportedSchemaOperationException`). Rebuild the table in a migration instead. SQLite enforces foreign keys only after `PRAGMA foreign_keys = ON` on each connection.
+- SQLite cannot add or drop foreign keys on an existing table, add a `NOT NULL` column without a default, or add a `useCurrent()` column (SQLite accepts it on an empty table and fails once it has rows): those changes are refused (`UnsupportedSchemaOperationException`). Rebuild the table in a migration instead. SQLite enforces foreign keys only after `PRAGMA foreign_keys = ON` on each connection.
 - `text`, `json` and `binary` columns accept no default (MySQL refuses them). `useCurrent()` uses the database session's time zone; store UTC.
 
 ## Migrations

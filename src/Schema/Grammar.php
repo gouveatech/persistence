@@ -62,7 +62,10 @@ final class Grammar
         $statements = [];
 
         foreach ($blueprint->columns() as $column) {
-            if ($this->dialect === Dialect::Sqlite && !$column->isNullable() && !$column->hasDefault() && !$column->usesCurrentTimestamp()) {
+            if ($this->dialect === Dialect::Sqlite && $column->usesCurrentTimestamp()) {
+                throw new UnsupportedSchemaOperationException('SQLite cannot add a CURRENT_TIMESTAMP default to an existing table: it fails as soon as the table has rows.');
+            }
+            if ($this->dialect === Dialect::Sqlite && !$column->isNullable() && !$column->hasDefault()) {
                 throw new UnsupportedSchemaOperationException('SQLite can only add a NOT NULL column that has a default value.');
             }
             $statements[] = 'ALTER TABLE ' . $table . ' ADD COLUMN ' . $this->column($column);

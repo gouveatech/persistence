@@ -112,6 +112,7 @@ final class SchemaBuilderTest extends PersistenceTestCase
             static fn (Blueprint $t) => $t->dropForeign('orders_customer_id_foreign'),
             static fn (Blueprint $t) => $t->foreign('owner_id')->references('users'),
             static fn (Blueprint $t) => $t->string('required'),
+            static fn (Blueprint $t) => $t->dateTime('seen_at')->nullable()->useCurrent(),
         ] as $change) {
             try {
                 $schema->alterStatements('orders', $change);
