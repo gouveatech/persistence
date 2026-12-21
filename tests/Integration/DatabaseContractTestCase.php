@@ -9,6 +9,7 @@ use GouveaTech\DataLayer\Exception\QueryException;
 use GouveaTech\Persistence\Connection\ConnectionFactory;
 use GouveaTech\Persistence\Connection\ConnectionRegistry;
 use GouveaTech\Persistence\Exception\MigrationExecutionException;
+use GouveaTech\Persistence\Exception\SchemaException;
 use GouveaTech\Persistence\Factory\FakeData;
 use GouveaTech\Persistence\Migration\MigrationRunner;
 use GouveaTech\Persistence\Schema\Blueprint;
@@ -193,13 +194,23 @@ abstract class DatabaseContractTestCase extends PersistenceTestCase
         $db->table($customers)->where('id', '=', $customer)->delete();
         self::assertSame(0, $db->table($orders)->count(), 'ON DELETE CASCADE did not apply.');
 
+        if ($this->engine() === 'mysql') {
+            // MySQL adopts the composite index for the foreign key (dropping its implicit one), so the index
+            // cannot be dropped while the key exists. The failure surfaces as a SchemaException.
+            try {
+                $schema->table($orders, static fn (Blueprint $t) => $t->dropIndex($orders . '_customer_id_placed_at_index'));
+                self::fail('MySQL dropped an index its foreign key depends on.');
+            } catch (SchemaException $failure) {
+                self::assertInstanceOf(QueryException::class, $failure->getPrevious());
+            }
+        }
         $schema->table($orders, function (Blueprint $t) use ($orders): void {
             $t->string('note')->nullable();
             $t->renameColumn('code', 'reference');
-            $t->dropIndex($orders . '_customer_id_placed_at_index');
             if ($this->engine() !== 'sqlite') {
                 $t->dropForeign($orders . '_customer_id_foreign');
             }
+            $t->dropIndex($orders . '_customer_id_placed_at_index');
         });
         self::assertTrue($schema->hasColumn($orders, 'note'));
         self::assertTrue($schema->hasColumn($orders, 'reference'));
