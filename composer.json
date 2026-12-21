@@ -16,16 +16,10 @@
     "source": "https://github.com/gouveatech/persistence",
     "security": "https://github.com/gouveatech/persistence/security/policy"
   },
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "https://github.com/gouveatech/datalayer"
-    }
-  ],
   "require": {
     "php": ">=8.1 <8.6",
     "gouveatech/core": "^0.1.0",
-    "gouveatech/datalayer": "^0.2.0@dev"
+    "gouveatech/datalayer": "^0.2.0"
   },
   "require-dev": {
     "gouveatech/brazilian-data": "^0.2.0",
@@ -81,11 +75,6 @@
     "platform-check": true,
     "platform": {
       "php": "8.1.0"
-    }
-  },
-  "extra": {
-    "branch-alias": {
-      "dev-main": "0.2.x-dev"
     }
   },
   "minimum-stability": "stable",

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes target the latest published release (0.1.x). Release candidates (currently 0.2.0) are fixed before they are published.
+Security fixes target the latest published stable release (0.2.x). The 0.2.0 release includes the independently audited corrections and regression coverage described in the mission reports.
 
 ## Reporting a vulnerability
 

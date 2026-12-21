@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "863f9ce4cb2e2ccd2bf71deefaad59ea",
+    "content-hash": "0350ae205851007cc3e27fe720d59ce5",
     "packages": [
         {
             "name": "gouveatech/core",
@@ -65,16 +65,16 @@
         },
         {
             "name": "gouveatech/datalayer",
-            "version": "dev-main",
+            "version": "v0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/gouveatech/datalayer.git",
-                "reference": "e6f055279ce6b9a38ccc15c01664660aeea945b4"
+                "reference": "32162e3e808d249f09ada1f1ca658eb6b0fcc5d5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gouveatech/datalayer/zipball/e6f055279ce6b9a38ccc15c01664660aeea945b4",
-                "reference": "e6f055279ce6b9a38ccc15c01664660aeea945b4",
+                "url": "https://api.github.com/repos/gouveatech/datalayer/zipball/32162e3e808d249f09ada1f1ca658eb6b0fcc5d5",
+                "reference": "32162e3e808d249f09ada1f1ca658eb6b0fcc5d5",
                 "shasum": ""
             },
             "require": {
@@ -85,7 +85,6 @@
                 "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^10.5"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -97,47 +96,16 @@
                     "GouveaTech\\DataLayer\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "GouveaTech\\DataLayer\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "validate-metadata": [
-                    "composer validate --strict"
-                ],
-                "lint": [
-                    "php scripts/lint.php"
-                ],
-                "test": [
-                    "phpunit"
-                ],
-                "analyse": [
-                    "phpstan analyse --configuration=phpstan.neon --no-progress --memory-limit=1G"
-                ],
-                "security-audit": [
-                    "composer audit --locked"
-                ],
-                "consumer-check": [
-                    "php scripts/consumer-check.php"
-                ],
-                "check": [
-                    "@validate-metadata",
-                    "@lint",
-                    "@test",
-                    "@analyse",
-                    "@security-audit"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "description": "A small, framework-independent PDO data access layer for PHP.",
             "support": {
-                "source": "https://github.com/gouveatech/datalayer/tree/main",
-                "issues": "https://github.com/gouveatech/datalayer/issues"
+                "issues": "https://github.com/gouveatech/datalayer/issues",
+                "source": "https://github.com/gouveatech/datalayer/tree/v0.2.0"
             },
-            "time": "2026-12-21T18:26:41+00:00"
+            "time": "2026-12-21T20:35:10+00:00"
         },
         {
             "name": "psr/container",
@@ -2513,9 +2481,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "gouveatech/datalayer": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

@@ -81,7 +81,7 @@ if (!is_array($metadata)) {
     failCheck('composer.json is not an object');
 }
 // The examples also use the optional and development integrations (HTTP, MVC, BrazilianData), so the consumer
-// installs them too. Until DataLayer 0.2.0 is tagged, it comes from its repository's main branch.
+// installs them too. All GouveaTech dependencies resolve from stable Packagist releases.
 $require = $metadata['require'];
 $consumer = [
     'name' => 'consumer/persistence-check',
@@ -93,11 +93,10 @@ $consumer = [
             'require' => $require,
             'autoload' => $metadata['autoload'],
         ]],
-        ['type' => 'vcs', 'url' => 'https://github.com/gouveatech/datalayer'],
     ],
     'require' => [
         'gouveatech/persistence' => '0.2.0',
-        'gouveatech/datalayer' => '^0.2.0@dev',
+        'gouveatech/datalayer' => '^0.2.0',
         'gouveatech/brazilian-data' => '^0.2.0',
         'gouveatech/http' => '^0.1.0',
         'gouveatech/mvc' => '^0.1.0',

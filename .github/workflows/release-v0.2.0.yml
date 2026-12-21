@@ -1,0 +1,40 @@
+name: Publish Persistence v0.2.0 release
+
+on:
+  push:
+    tags:
+      - 'v0.2.0'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/tags/v0.2.0'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the existing release tag
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v0.2.0
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_NOTES: |
+            Stable release of gouveatech/persistence.
+
+            - Adds nested transactions with savepoints, after-commit callbacks, deadlock retries, schema builders, migration batches, seeders and factories.
+            - Requires PHP 8.1–8.5, gouveatech/core ^0.1.0 and stable gouveatech/datalayer ^0.2.0; database drivers are selected by the application.
+            - SQLite refuses unsupported schema operations. MySQL may partially apply DDL because its DDL statements commit implicitly.
+            - Tenant row filtering remains the application's responsibility; selecting a tenant connection does not filter rows.
+            - Licensed under MIT.
+        run: |
+          if gh release view v0.2.0 >/dev/null 2>&1; then
+            echo "Release v0.2.0 already exists."
+            exit 0
+          fi
+          gh release create v0.2.0 \
+            --verify-tag \
+            --title "gouveatech/persistence v0.2.0" \
+            --notes "$RELEASE_NOTES"

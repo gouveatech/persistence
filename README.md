@@ -2,7 +2,7 @@
 
 Persistence integration and database migration tools for the GouveaTech PHP Framework, built on the GouveaTech DataLayer.
 
-The latest published release is **v0.1.0** (December 18, 2026). **0.2.0 is a release candidate awaiting independent audit**; it adds PostgreSQL, nested transactions with savepoints and after-commit callbacks, a schema builder, migration batches, seeders and factories. Until DataLayer 0.2.0 is tagged, this candidate depends on DataLayer's `0.2.x-dev` branch.
+The latest stable release is **v0.2.0** (December 21, 2026). It adds PostgreSQL, nested transactions with savepoints and after-commit callbacks, a schema builder, migration batches, seeders and factories.
 
 ## Requirements
 
@@ -20,10 +20,8 @@ Runtime Composer dependencies are `gouveatech/core:^0.1.0` and `gouveatech/datal
 Install the stable release from Packagist:
 
 ~~~sh
-composer require gouveatech/persistence:0.1.0
+composer require gouveatech/persistence:0.2.0
 ~~~
-
-The 0.2.0 candidate is not on Packagist yet; it will be published after its independent audit.
 
 To run the examples from a source checkout, install its development dependencies:
 
