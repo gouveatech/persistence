@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-This repository has no stable release yet. Security fixes will target the latest published release line once one is approved.
+Security fixes target the latest published release (0.1.x). Release candidates (currently 0.2.0) are fixed before they are published.
 
 ## Reporting a vulnerability
 
@@ -20,4 +20,22 @@ Connection configuration objects can contain database usernames and passwords. D
 
 ## Scope
 
-Persistence integrates Core with DataLayer and provides migration execution. It does not provide authentication, authorization, secret storage, automatic HTTP migrations, or row-level tenant isolation. Applications remain responsible for those boundaries.
+Persistence integrates Core with DataLayer and provides transactions, schema changes, migrations, seeders and factories. It does not provide authentication, authorization, secret storage, automatic HTTP migrations, or row-level tenant isolation. Applications remain responsible for those boundaries.
+
+## What Persistence guarantees
+
+- Schema definitions cannot inject SQL: every identifier is validated and quoted by DataLayer, defaults are quoted by the driver, and foreign-key actions come from a closed list.
+- Factories insert through the DataLayer query builder: column names are validated identifiers and values are bound parameters.
+- After-commit callbacks never run for work that was rolled back, and a scope never leaks an open transaction into the next one.
+- Deadlock retries never repeat a committed transaction; `AfterCommitException` marks work that was committed.
+
+## Consumer responsibilities
+
+- **Migrations and seeders are trusted code.** Never load them from uploads or user-controlled paths, and never run seeders against production data.
+- **Tenant isolation.** Selecting a connection (TenantConnectionResolver) does not filter rows; every query must filter by the authorised tenant.
+- **Synthetic documents.** `BrazilianFakeData` creates CPF/CNPJ numbers with valid check digits that may belong to real people or companies. Keep them in test databases and never submit them to external services.
+- **`FakeData` is not a security random source.** Use `random_bytes()` for tokens and secrets.
+- **Side effects belong in `afterCommit()`** when a transaction may be retried; anything done inside the transaction callback can run more than once.
+- **Partial DDL on MySQL.** MySQL commits DDL statement by statement; inspect the schema after a failed migration before retrying.
+
+See [THREAT-MODEL.md](THREAT-MODEL.md) for the full analysis.

@@ -69,12 +69,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/gouveatech/datalayer.git",
-                "reference": "e7afb8621115e1f781715b33d388fea5674975e3"
+                "reference": "e6f055279ce6b9a38ccc15c01664660aeea945b4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gouveatech/datalayer/zipball/e7afb8621115e1f781715b33d388fea5674975e3",
-                "reference": "e7afb8621115e1f781715b33d388fea5674975e3",
+                "url": "https://api.github.com/repos/gouveatech/datalayer/zipball/e6f055279ce6b9a38ccc15c01664660aeea945b4",
+                "reference": "e6f055279ce6b9a38ccc15c01664660aeea945b4",
                 "shasum": ""
             },
             "require": {
@@ -137,7 +137,7 @@
                 "source": "https://github.com/gouveatech/datalayer/tree/main",
                 "issues": "https://github.com/gouveatech/datalayer/issues"
             },
-            "time": "2026-12-21T17:53:06+00:00"
+            "time": "2026-12-21T18:26:41+00:00"
         },
         {
             "name": "psr/container",
