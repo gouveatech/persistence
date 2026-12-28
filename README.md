@@ -2,25 +2,25 @@
 
 Persistence integration and database migration tools for the GouveaTech PHP Framework, built on the GouveaTech DataLayer.
 
-The latest stable release is **v0.2.0** (December 21, 2026). It adds PostgreSQL, nested transactions with savepoints and after-commit callbacks, a schema builder, migration batches, seeders and factories.
+The latest stable release is **v0.3.0 source-available**. The published `v0.2.0` release remains under its original MIT terms.
 
 ## Requirements
 
 - PHP 8.1 through 8.5.
 - Composer 2.
-- GouveaTech Core 0.1.x.
-- GouveaTech DataLayer 0.2.x.
+- GouveaTech Core 0.2.x.
+- GouveaTech DataLayer 0.3.x.
 - PDO and the driver for the selected database: MySQL 8.0 or later (CI: 8.4), PostgreSQL (CI: 17; earlier versions are untested) or SQLite 3.35 or later (needed for `DROP COLUMN`).
-- MIT license.
+- MIT + Commons Clause 1.0 + GouveaTech Commercial Integration and Attribution Addendum 1.0.
 
-Runtime Composer dependencies are `gouveatech/core:^0.1.0` and `gouveatech/datalayer:^0.2.0`. PDO drivers are selected by the application: `pdo_mysql`, `pdo_pgsql` or `pdo_sqlite`. Optional packages: `gouveatech/multitenant` for the explicit tenant connection resolver, and `gouveatech/brazilian-data` (usually as a development dependency) for PT-BR synthetic documents in factories.
+Runtime Composer dependencies are `gouveatech/core:^0.2.0` and `gouveatech/datalayer:^0.3.0`. PDO drivers are selected by the application: `pdo_mysql`, `pdo_pgsql` or `pdo_sqlite`. Optional packages: `gouveatech/multitenant:^0.2.0` for the explicit tenant connection resolver, and `gouveatech/brazilian-data:^0.3.0` (usually as a development dependency) for PT-BR synthetic documents in factories.
 
 ## Installation
 
 Install the stable release from Packagist:
 
 ~~~sh
-composer require gouveatech/persistence:0.2.0
+composer require gouveatech/persistence:0.3.0
 ~~~
 
 To run the examples from a source checkout, install its development dependencies:
@@ -321,7 +321,7 @@ Selecting a connection does not filter rows. A shared-database application must 
 
 ## Compatibility and security boundaries
 
-- PHP 8.1–8.5; runtime dependencies are Core 0.1.x and DataLayer 0.2.x.
+- PHP 8.1–8.5; runtime dependencies are Core 0.2.x and DataLayer 0.3.x.
 - MySQL, PostgreSQL and SQLite only. Other PDO drivers are rejected by the Persistence connection factory. MariaDB speaks the MySQL protocol but is not part of the CI matrix; MariaDB before 10.5 lacks `RENAME COLUMN`.
 - No ORM, CLI, connection pool, automatic reconnect, HTTP migration hook, authentication, authorization, or automatic row-level tenant isolation.
 - 0.1 code keeps working: every 0.1 API is unchanged. `TransactionManager` is a new, separate entry point; plain `Connection::transaction()` still refuses nesting.
@@ -344,4 +344,13 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [THREAT-MODEL.md](THREAT-MODEL.md), [doc
 
 ## License
 
-GouveaTech Persistence is available under the MIT License. See LICENSE.
+Starting with `v0.3.0`, this package is source-available under the MIT License,
+Commons Clause 1.0 and GouveaTech Commercial Integration and Attribution
+Addendum 1.0. The terms permit free use, modification and integration in
+commercial software and SaaS, while restricting sale of the library itself or
+a substantially equivalent derivative. Retain the included copyright,
+license and attribution notices. This combined license is not approved by the
+Open Source Initiative.
+
+The published `v0.2.0` release remains under its original MIT terms. See
+[LICENSE](LICENSE) for the complete terms for this version.

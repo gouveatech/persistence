@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. This project follows [Semantic Versioning](https://semver.org/); before 1.0, a minor version may contain breaking changes, which are listed explicitly.
 
+## 0.3.0 — 2026-12-28
+
+### Changed
+
+- The license is now source-available under MIT + Commons Clause 1.0 + GouveaTech Commercial Integration and Attribution Addendum 1.0. The published `v0.2.0` release remains under its original MIT terms.
+- Updated the supported Core, DataLayer, Brazilian Data, HTTP, Multitenant and MVC dependencies to their current public stable series. Runtime APIs and behavior are unchanged.
+
 ## 0.2.0 — 2026-12-21
 
 ### Added

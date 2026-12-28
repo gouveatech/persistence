@@ -2,7 +2,7 @@
   "name": "gouveatech/persistence",
   "description": "Persistence integration and database migration tools for the GouveaTech PHP Framework, built on the GouveaTech DataLayer.",
   "type": "library",
-  "license": "MIT",
+  "license": "(MIT AND LicenseRef-GouveaTech-Source-Available-1.0)",
   "keywords": ["database", "migrations", "persistence", "php", "framework"],
   "homepage": "https://github.com/gouveatech/persistence",
   "authors": [
@@ -18,14 +18,14 @@
   },
   "require": {
     "php": ">=8.1 <8.6",
-    "gouveatech/core": "^0.1.0",
-    "gouveatech/datalayer": "^0.2.0"
+    "gouveatech/core": "^0.2.0",
+    "gouveatech/datalayer": "^0.3.0"
   },
   "require-dev": {
-    "gouveatech/brazilian-data": "^0.2.0",
-    "gouveatech/http": "^0.1.0",
-    "gouveatech/multitenant": "^0.1.0",
-    "gouveatech/mvc": "^0.1.0",
+    "gouveatech/brazilian-data": "^0.3.0",
+    "gouveatech/http": "^0.2.0",
+    "gouveatech/multitenant": "^0.2.0",
+    "gouveatech/mvc": "^0.2.0",
     "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^10.5"
   },
@@ -33,8 +33,8 @@
     "ext-pdo_mysql": "Required when connecting to MySQL.",
     "ext-pdo_pgsql": "Required when connecting to PostgreSQL.",
     "ext-pdo_sqlite": "Required when connecting to SQLite.",
-    "gouveatech/brazilian-data": "^0.2.0 for validated, formatted PT-BR synthetic data (CPF, CNPJ, CEP, phones) in factories.",
-    "gouveatech/multitenant": "^0.1.0 for explicit tenant-to-connection mapping."
+    "gouveatech/brazilian-data": "^0.3.0 for validated, formatted PT-BR synthetic data (CPF, CNPJ, CEP, phones) in factories.",
+    "gouveatech/multitenant": "^0.2.0 for explicit tenant-to-connection mapping."
   },
   "autoload": {
     "psr-4": {
