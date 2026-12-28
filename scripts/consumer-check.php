@@ -80,6 +80,7 @@ $metadata = json_decode((string) file_get_contents($root . '/composer.json'), tr
 if (!is_array($metadata)) {
     failCheck('composer.json is not an object');
 }
+$candidateVersion = '0.3.0';
 // The examples also use the optional and development integrations (HTTP, MVC, BrazilianData), so the consumer
 // installs them too. All GouveaTech dependencies resolve from stable Packagist releases.
 $require = $metadata['require'];
@@ -88,23 +89,29 @@ $consumer = [
     'repositories' => [
         ['type' => 'package', 'package' => [
             'name' => $metadata['name'],
-            'version' => '0.2.0',
+            'version' => $candidateVersion,
             'dist' => ['type' => 'zip', 'url' => $zip],
             'require' => $require,
             'autoload' => $metadata['autoload'],
         ]],
     ],
-    'require' => [
-        'gouveatech/persistence' => '0.2.0',
-        'gouveatech/datalayer' => '^0.2.0',
-        'gouveatech/brazilian-data' => '^0.2.0',
-        'gouveatech/http' => '^0.1.0',
-        'gouveatech/mvc' => '^0.1.0',
-    ],
+    'require' => ['gouveatech/persistence' => $candidateVersion],
     'minimum-stability' => 'stable',
     'prefer-stable' => true,
     'config' => ['allow-plugins' => false],
 ];
+$developmentRequirements = $metadata['require-dev'] ?? [];
+if (!is_array($developmentRequirements)) {
+    failCheck('composer.json require-dev must be an object');
+}
+foreach ($developmentRequirements as $package => $constraint) {
+    if (!is_string($package) || !is_string($constraint)) {
+        failCheck('composer.json require-dev entries must be string constraints');
+    }
+    if (str_starts_with($package, 'gouveatech/')) {
+        $consumer['require'][$package] = $constraint;
+    }
+}
 file_put_contents($work . '/app/composer.json', json_encode($consumer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 [$code, $out] = runCommand([$composer, 'install', '--no-interaction', '--no-progress', '--prefer-dist'], $work . '/app');
 if ($code !== 0) {
